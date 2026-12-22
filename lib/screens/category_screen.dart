@@ -23,6 +23,7 @@ class _CategoryScreenState extends State<CategoryScreen>{
     final res = await ApiService().getAllCategories();
     setState(() {
       categories = res;
+      filteredCategories = res;
       isLoading = false;
     });
   }

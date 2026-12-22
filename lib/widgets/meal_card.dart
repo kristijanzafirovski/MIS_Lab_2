@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mealrecipies/models/category_meal.dart';
 
 class MealCard extends StatelessWidget{
@@ -9,10 +10,14 @@ class MealCard extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: Row(
+      decoration: BoxDecoration(color: Colors.white70,  border: Border.all()),
+      padding: EdgeInsets.all(10),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.network(meal.strMealThumb, width: 80, height: 80,),
-          Text(meal.strMeal),
+          const SizedBox(height: 10),
+          Text(meal.strMeal, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold), textAlign: TextAlign.center, ),
         ],
       )
     );

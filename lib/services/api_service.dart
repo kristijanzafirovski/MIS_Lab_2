@@ -24,4 +24,11 @@ class ApiService {
     return mealsJson.map((item) => CategoryMeal.fromJson(item)).toList();
   }
 
+  Future<List<CategoryMeal>> searchMeals(String query) async{
+    final res = await http.get(
+      Uri.parse('https://www.themealdb.com/api/json/v1/1/search.php?s=$query'),);
+    final data = json.decode(res.body);
+    final List queriedMealsJson = data['meals'];
+  }
+
 }
