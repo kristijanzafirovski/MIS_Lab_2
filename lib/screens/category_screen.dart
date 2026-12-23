@@ -1,6 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mealrecipies/models/category.dart';
+import 'package:mealrecipies/screens/meal_detail.dart';
 import 'package:mealrecipies/screens/meals_screen.dart';
 import 'package:mealrecipies/services/api_service.dart';
 import 'package:mealrecipies/widgets/category_card.dart';
@@ -37,7 +37,15 @@ class _CategoryScreenState extends State<CategoryScreen>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Meals API')),
+      appBar: AppBar(title: const Text('Meals API'), actions: [
+        IconButton(onPressed: () async {
+          final random = await ApiService().getRandomMeal();
+          Navigator.push(context, MaterialPageRoute(
+            builder: (context) => MealDetailScreen(idMeal: random.idMeal),
+          ));
+        }
+          , icon: Icon(Icons.shuffle), tooltip: 'Random Recipe',)
+      ],),
       body:
       Column(
       children: [

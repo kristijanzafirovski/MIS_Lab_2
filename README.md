@@ -1,17 +1,30 @@
-# mealrecipies
+# MealRecipies
 
-A new Flutter project.
+Flutter app for Lab 2. 
 
-## Getting Started
+## Project structure
 
-This project is a starting point for a Flutter application.
+```
+lib/
+├── main.dart
+├── models/      # MealCategory, CategoryMeal, MealDetail
+├── services/    # ApiService (all HTTP calls)
+├── screens/     # categories, meals grid, meal detail
+└── widgets/     # CategoryCard, MealCard
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Screenshots
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Categories
+![Categories](screenshots/Screenshot_20261223_145545.png)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Meals in a category
+![Meals grid](screenshots/Screenshot_20261223_145603.png)
+
+### Recipe details
+![Recipe details](screenshots/Screenshot_20261223_145614.png)
+
+### Ingredients and YouTube link
+![Ingredients and YouTube button](screenshots/Screenshot_20261223_145623.png)
+
+Packages: `http`, `url_launcher`.

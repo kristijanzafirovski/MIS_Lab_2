@@ -1,9 +1,9 @@
-
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mealrecipies/models/category_meal.dart';
 import 'package:mealrecipies/services/api_service.dart';
 import 'package:mealrecipies/widgets/meal_card.dart';
+
+import 'meal_detail.dart';
 
 class MealsScreen extends StatefulWidget {
   final String strCategory;
@@ -45,9 +45,16 @@ class _MealScreenState extends State<MealsScreen> {
       body: Column(
         children: [
           TextField(decoration: const InputDecoration(hintText: 'Search', prefixIcon: Icon(Icons.search),),
-            onChanged: (text) {
+            onChanged: (text) async  {
+              if(text.isEmpty) {
+                setState(() {
+                filteredMeals = meals;
+              });
+                return;
+              }
+              final searched = await ApiService().searchMeals(text);
               setState(() {
-                filteredMeals = meals.where((c) => c.strMeal.toLowerCase().contains(text.toLowerCase())).toList();
+                filteredMeals = searched.where((c) => meals.any((m) => m.idMeal == c.idMeal)).toList();
               });
             },
           ),
@@ -58,7 +65,7 @@ class _MealScreenState extends State<MealsScreen> {
             itemBuilder: (context,i) => GestureDetector(
               onTap: () {
                 Navigator.push(context, MaterialPageRoute(
-                  builder: (context) => MealsScreen(strCategory: filteredMeals[i].strMeal),
+                  builder: (context) => MealDetailScreen(idMeal: filteredMeals[i].idMeal),
                 ));
               },
               child: MealCard(meal: filteredMeals[i]),
